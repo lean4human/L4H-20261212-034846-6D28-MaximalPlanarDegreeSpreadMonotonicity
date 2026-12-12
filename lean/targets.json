@@ -24,6 +24,30 @@
           "value": "这个问题比较同一有限阶的三类极大平面图，检验提高最小度是否会使度数窗口内可达到的最小集中程度单调不减。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero is a valid window parameter. Whenever one of the three graph classes is empty the source comparison is undefined at that order. Equal minima satisfy the chain.",
+        "correspondence": {
+          "conclusion": "The least realized spread for minimum degree three is at most that for four, which in turn is at most that for five.",
+          "correspondence": "Finite ordinal labelling preserves the graph classes and spread values. Natural least elements encode the attained class minima and the two Lean comparisons reproduce the question.",
+          "definitions": "Section One defines degree spread as a maximum over inclusive windows and defines the class minimum by exact order and exact minimum degree. Wagner’s characterization gives the equivalent finite planarity predicate.",
+          "hypotheses": "The three graph classes must all exist at the same order. Graphs are finite, simple and maximal planar, and the window parameter is a natural number including zero.",
+          "reviewer": "site-review-HhfbRRh7okpSyHjLcfI44x9kugD2UTJQwOQ5jZkSQ60",
+          "scope": "The target registers the authors’ finite-order Problem Fifty-Two in full. Their coefficient ordering and small-order enumeration are credited at their stated scopes.",
+          "source_statement": "Section Five, Problem Fifty-Two, asks for both weak inequalities between the three exact minimum degree classes for every common finite order and every nonnegative integer window parameter."
+        },
+        "dependencies": "The reading uses Wagner’s characterization of finite planar graphs, invariance under relabelling, the finite degree bound and natural well ordering to identify the Lean definitions with the source.",
+        "domains": "Graphs are finite simple undirected graphs with a fixed number of vertices. Orders, degrees, window starts and window parameters are natural numbers.",
+        "evidence": {
+          "audit_sha256": "7575f659f1910fe92eb1e1c7e10a41db706bb6be3ae6541d1ec00517372e3e85",
+          "owner_pull_request": 1,
+          "proposal_sha256": "31cec943ca4b04094c853a4826615d9c1a6d427f75d1b40d3569f0937e4af429"
+        },
+        "nonvacuity": "At order twelve the degree-three and degree-four classes appear in Table One, and the icosahedron provides the degree-five class. Each witness graph has a spread at every permitted window parameter.",
+        "preparer": "site-publication-f8db11665e976aa96760e3cac62195f52a341391",
+        "reviewer": "site-review-HhfbRRh7okpSyHjLcfI44x9kugD2UTJQwOQ5jZkSQ60",
+        "source_sha256": "9906b08cb812d6b16be8c458ff2cb14a564a13e391474e2544c8e85a63526c3f",
+        "target_digest": "ea7e8a38dfd68318298b123e78c5c2615fed90294742999a8a49ebca2958b1cd"
+      },
       "source": {
         "authors": [
           "Yair Caro",
@@ -36,7 +60,7 @@
         "revision": "f8db11665e976aa96760e3cac62195f52a341391",
         "sha256": "9906b08cb812d6b16be8c458ff2cb14a564a13e391474e2544c8e85a63526c3f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea7e8a38dfd68318298b123e78c5c2615fed90294742999a8a49ebca2958b1cd"
     }
   }
