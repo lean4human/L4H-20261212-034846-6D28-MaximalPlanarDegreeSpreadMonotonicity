@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The definition permits complete graphs and uses the target class hypotheses to exclude orders with missing degree classes.",
+      "clause": "maximal-planar-graphs",
+      "conclusion": "Every planar supergraph must equal the original graph. By closure of planarity under edge removal, this is equivalent to every single missing edge destroying planarity.",
+      "definitions": "The branch sets are connected and pairwise disjoint, and realize all edges of each forbidden pattern. The first pattern is complete on five vertices and the second is complete bipartite with two parts of size three.",
+      "dependencies": "Wagner’s characterization identifies planarity with the exclusion of the two graph minors. Graph inclusion on a fixed vertex set is edge inclusion.",
+      "hypotheses": "The graph is planar and every edge extension on those same vertices is subject to the planarity test.",
+      "nonvacuity": "At order twelve, Table One supplies the classes of minimum degrees three and four, and the icosahedron supplies minimum degree five.",
+      "quantifiers": "For any natural order the graph and every candidate planar supergraph have the same finite vertex set.",
+      "scope_and_credit": "Section One defines maximal planarity by edge addition. The frozen target uses the forbidden minor characterization as an equivalent definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Window parameter zero counts repetitions of one degree. Large windows may count all vertices. An empty vertex set yields zero at every start.",
+      "clause": "degree-window-spread",
+      "conclusion": "The supremum of the finite family of natural counts is the maximum in the paper’s window formula. Every omitted start gives zero.",
+      "definitions": "Filtering the finite vertex set by adjacency counts the degree, and the second filter counts the vertices whose degree lies between the two inclusive endpoints of a window.",
+      "dependencies": "The argument uses the degree bound for a loopless simple graph and the maximum of finitely many natural counts.",
+      "hypotheses": "A finite simple graph on the given order has degree at most one less than the order at every vertex, and the window parameter may be zero.",
+      "nonvacuity": "The start range contains zero at every order, and every vertex at a feasible order is counted by the window starting at its own degree.",
+      "quantifiers": "For each graph and each natural window parameter, the definition takes the maximum over natural window starts.",
+      "scope_and_credit": "Section One gives the inclusive window formula in Equation One and traces the spread parameter to Erdős, Chen, Rousseau and Schelp and later work by Caro, Lauri and Zarb.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty vertex set has no least degree. At small orders a particular degree class may be empty and its spread minimum is then undefined.",
+      "clause": "exact-minimum-degree-classes",
+      "conclusion": "The value set consists of exactly the window spread values realized by graphs of the specified class, which are the candidates for the paper’s minimum.",
+      "definitions": "The least element of the range of vertex degrees is the exact minimum degree, and each graph supplies its own spread value.",
+      "dependencies": "Any finite vertex set of the given order can be relabelled by its finite ordinal, preserving planarity, degrees and the spread.",
+      "hypotheses": "The witness is maximal planar on exactly the given number of vertices. The degree parameter belongs to the degree range and bounds it below.",
+      "nonvacuity": "The degree classes at order twelve are realized by actual graphs. Every graph in a class yields a value for every natural window parameter.",
+      "quantifiers": "For each order, minimum degree and window parameter, membership in the value set requires a witnessing graph on that order.",
+      "scope_and_credit": "The exact-degree restriction is stated in Section One by Caro, Škrekovski and Zarb, and is used for each of the three classes in Problem Fifty-Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A missing class leaves the comparison outside the question’s domain. The zero window parameter is included without a separate hypothesis.",
+      "clause": "all-common-orders-and-windows",
+      "conclusion": "Once all three minima are defined, the target requires their chain of inequalities at that order and window parameter.",
+      "definitions": "Each of the three nonempty value sets is equivalent to existence of a graph in the corresponding exact minimum degree class.",
+      "dependencies": "Every graph in a class yields a natural spread for every window parameter, and each realized spread has a graph witness.",
+      "hypotheses": "The three implications jointly require the presence of all three graph classes at one common order for the same window parameter.",
+      "nonvacuity": "The same order twelve supports all three classes, and this feasibility does not depend on the window parameter.",
+      "quantifiers": "The two universal binders range over every natural graph order and every natural window parameter.",
+      "scope_and_credit": "Problem Fifty-Two quantifies over every window parameter and every order at which the three minima are defined.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal adjacent minima satisfy the inequality. If the window parameter reaches at least the order minus one at an eligible order, all three minima equal the order.",
+      "clause": "attained-minima-and-order",
+      "conclusion": "Both weak inequalities are present in the increasing order of minimum degree three, four and five. This is the affirmative proposition posed as a question in the paper.",
+      "definitions": "A least realized spread combines attainment by a witness graph with a lower bound for every spread in the class.",
+      "dependencies": "The argument identifying the objects as minima uses natural well ordering and the definition of a least element. The ordering remains the proof obligation.",
+      "hypotheses": "The existential witnesses are drawn from the three nonempty classes under the common order and common window parameter.",
+      "nonvacuity": "The class values are nonempty sets of natural numbers and hence have least elements. The ordering of those uniquely determined least elements is the substantive assertion.",
+      "quantifiers": "For each eligible order and window parameter there are three existential witnesses, one for each exact minimum degree class.",
+      "scope_and_credit": "Caro, Škrekovski and Zarb pose Problem Fifty-Two. Table Four orders the asymptotic coefficients and the authors report small finite cases. The clause concerns all common finite orders.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "31cec943ca4b04094c853a4826615d9c1a6d427f75d1b40d3569f0937e4af429",
+  "repository": "lean4human/L4H-20261212-034846-6D28-MaximalPlanarDegreeSpreadMonotonicity",
+  "reviewer_operation": "site-review-HhfbRRh7okpSyHjLcfI44x9kugD2UTJQwOQ5jZkSQ60",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Equation One and Section One supply the finite degree window, maximal planarity and the exact minimum degree classes used by Problem Fifty-Two. The frozen manuscript and Lean target retain every natural window parameter and every common order. The class minima are attained and both weak inequalities are required. Table Four and the reported enumeration supply background for the same open question.",
+  "source_digest": "9906b08cb812d6b16be8c458ff2cb14a564a13e391474e2544c8e85a63526c3f",
+  "target_id": "proposition"
+}

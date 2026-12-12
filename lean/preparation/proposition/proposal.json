@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A graph is maximal planar if it is planar and adding any missing edge makes it nonplanar.",
+      "id": "maximal-planar-graphs",
+      "lean_fragment": "def degreeSpreadHasMinor {n m : ℕ} (G : SimpleGraph (Fin n))\n    (adj : Fin m → Fin m → Prop) : Prop :=\n  ∃ branch : Fin m → Set (Fin n),\n    (∀ i, (G.induce (branch i)).Connected) ∧\n    (∀ i j, i ≠ j → Disjoint (branch i) (branch j)) ∧\n    ∀ i j, adj i j → ∃ u ∈ branch i, ∃ v ∈ branch j, G.Adj u v\n\n/-- Wagner's characterization of finite planar graphs via the two forbidden minors. -/\ndef degreeSpreadIsPlanar {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ¬ degreeSpreadHasMinor G (fun i j : Fin 5 => i ≠ j) ∧\n  ¬ degreeSpreadHasMinor G (fun i j : Fin 6 =>\n    (i.val < 3 ∧ 3 ≤ j.val) ∨ (j.val < 3 ∧ 3 ≤ i.val))\n\ndef degreeSpreadIsMaximalPlanar {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  degreeSpreadIsPlanar G ∧\n    ∀ H : SimpleGraph (Fin n), G ≤ H → degreeSpreadIsPlanar H → H = G",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{sp}(G,k)=\\max_{p\\in\\mathbb{N}}\\bigl|\\{v\\in V(G): p\\leq \\deg_G(v)\\leq p+k\\}\\bigr|.$$",
+      "id": "degree-window-spread",
+      "lean_fragment": "noncomputable def degreeSpreadVertexDegree {n : ℕ} (G : SimpleGraph (Fin n))\n    (v : Fin n) : ℕ := by\n  classical\n  exact (Finset.univ.filter (G.Adj v)).card\n\n/-- The maximum number of vertices in a window of `k + 1` consecutive degrees.\nAll degrees are less than `n`, so starts above `n` contribute zero. -/\nnoncomputable def degreeSpread {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : ℕ := by\n  classical\n  exact (Finset.range (n + 1)).sup (fun p =>\n    (Finset.univ.filter fun v : Fin n =>\n      p ≤ degreeSpreadVertexDegree G v ∧ degreeSpreadVertexDegree G v ≤ p + k).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\delta\\in\\{3,4,5\\}$, let $\\operatorname{MP}(n,\\delta,k)$ be the minimum of $\\operatorname{sp}(G,k)$ over maximal planar graphs $G$ with exactly $n$ vertices and minimum degree exactly $\\delta$.",
+      "id": "exact-minimum-degree-classes",
+      "lean_fragment": "def maximalPlanarSpreadValues (n δ k : ℕ) : Set ℕ :=\n  {s | ∃ G : SimpleGraph (Fin n),\n    degreeSpreadIsMaximalPlanar G ∧\n    IsLeast (Set.range (degreeSpreadVertexDegree G)) δ ∧\n    degreeSpread G k = s}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider every $k\\in\\mathbb{N}$ and every $n\\in\\mathbb{N}$ for which all three classes of maximal planar graphs on $n$ vertices with minimum degree exactly $3$, $4$, or $5$ are nonempty.",
+      "id": "all-common-orders-and-windows",
+      "lean_fragment": "  ∀ n k : ℕ,\n    (maximalPlanarSpreadValues n 3 k).Nonempty →\n    (maximalPlanarSpreadValues n 4 k).Nonempty →\n    (maximalPlanarSpreadValues n 5 k).Nonempty →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\operatorname{MP}(n,3,k)\\leq \\operatorname{MP}(n,4,k)\\leq \\operatorname{MP}(n,5,k).$$",
+      "id": "attained-minima-and-order",
+      "lean_fragment": "    ∃ m3 m4 m5 : ℕ,\n      IsLeast (maximalPlanarSpreadValues n 3 k) m3 ∧\n      IsLeast (maximalPlanarSpreadValues n 4 k) m4 ∧\n      IsLeast (maximalPlanarSpreadValues n 5 k) m5 ∧\n      m3 ≤ m4 ∧ m4 ≤ m5",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f8db11665e976aa96760e3cac62195f52a341391",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether the smallest possible maximum number of vertices in a degree window is nondecreasing as the exact minimum degree goes from three to four to five.",
+      "credit": "Yair Caro, Riste Škrekovski and Christina Zarb posed this finite-order question in Problem Fifty-Two. They establish the ordering of the asymptotic coefficients and report exhaustive checks through order twelve and window parameter four where all three classes exist.",
+      "motivation": "At a common graph order and window width, compare how dispersed vertex degrees can be in maximal planar graphs with different exact minimum degrees.",
+      "statement": "Consider every $k\\in\\mathbb{N}$ and every $n\\in\\mathbb{N}$ for which all three classes of maximal planar graphs on $n$ vertices with minimum degree exactly $3$, $4$, or $5$ are nonempty. Does the following inequality hold?\n\n$$\\operatorname{MP}(n,3,k)\\leq \\operatorname{MP}(n,4,k)\\leq \\operatorname{MP}(n,5,k).$$",
+      "title": "Caro–Škrekovski–Zarb Problem 52 on whether the least degree spread is nondecreasing in the minimum degree of maximal planar graphs"
+    },
+    "zh": {
+      "contribution": "本题询问各类图的度数窗口所含顶点数的最大值，在类内取最小后，是否随最小度从三到四再到五而单调不减。",
+      "credit": "Yair Caro、Riste Škrekovski 与 Christina Zarb 在第五十二题提出这项有限阶问题。他们确定了渐近系数的顺序，并报告了阶至多十二且窗口参数至多四时对三类图均存在的情形所做的穷举核验。",
+      "motivation": "在相同的图阶和窗口宽度下，比较最小度分别恰为三、四、五的极大平面图能把顶点度数分散到什么程度。",
+      "statement": "对任意 $k\\in\\mathbb{N}$，以及任意使最小度恰为 $3$、$4$、$5$ 的三类极大平面图都存在的阶 $n\\in\\mathbb{N}$，下列不等式是否成立？\n\n$$\\operatorname{MP}(n,3,k)\\leq \\operatorname{MP}(n,4,k)\\leq \\operatorname{MP}(n,5,k).$$",
+      "title": "极大平面图中度数散布最小值随最小度的单调性（Caro、Škrekovski 与 Zarb 第 52 题）"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-034846-6D28-MaximalPlanarDegreeSpreadMonotonicity",
+  "review_scope": {
+    "boundary_cases": "Zero is a valid window parameter. Whenever one of the three graph classes is empty the source comparison is undefined at that order. Equal minima satisfy the chain.",
+    "correspondence": {
+      "conclusion": "The least realized spread for minimum degree three is at most that for four, which in turn is at most that for five.",
+      "correspondence": "Finite ordinal labelling preserves the graph classes and spread values. Natural least elements encode the attained class minima and the two Lean comparisons reproduce the question.",
+      "definitions": "Section One defines degree spread as a maximum over inclusive windows and defines the class minimum by exact order and exact minimum degree. Wagner’s characterization gives the equivalent finite planarity predicate.",
+      "hypotheses": "The three graph classes must all exist at the same order. Graphs are finite, simple and maximal planar, and the window parameter is a natural number including zero.",
+      "reviewer": "site-review-HhfbRRh7okpSyHjLcfI44x9kugD2UTJQwOQ5jZkSQ60",
+      "scope": "The target registers the authors’ finite-order Problem Fifty-Two in full. Their coefficient ordering and small-order enumeration are credited at their stated scopes.",
+      "source_statement": "Section Five, Problem Fifty-Two, asks for both weak inequalities between the three exact minimum degree classes for every common finite order and every nonnegative integer window parameter."
+    },
+    "dependencies": "The reading uses Wagner’s characterization of finite planar graphs, invariance under relabelling, the finite degree bound and natural well ordering to identify the Lean definitions with the source.",
+    "domains": "Graphs are finite simple undirected graphs with a fixed number of vertices. Orders, degrees, window starts and window parameters are natural numbers.",
+    "nonvacuity": "At order twelve the degree-three and degree-four classes appear in Table One, and the icosahedron provides the degree-five class. Each witness graph has a spread at every permitted window parameter.",
+    "preparer": "site-publication-f8db11665e976aa96760e3cac62195f52a341391",
+    "reviewer": "site-review-HhfbRRh7okpSyHjLcfI44x9kugD2UTJQwOQ5jZkSQ60",
+    "source_sha256": "9906b08cb812d6b16be8c458ff2cb14a564a13e391474e2544c8e85a63526c3f",
+    "target_digest": "ea7e8a38dfd68318298b123e78c5c2615fed90294742999a8a49ebca2958b1cd"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Caro",
+      "Riste Škrekovski",
+      "Christina Zarb"
+    ],
+    "locator": "Section Five, Problem 52. 第五节，第 52 题。",
+    "path": "README.md",
+    "prior_credit": "Caro, Škrekovski and Zarb establish the ordering of the asymptotic coefficients for every window parameter in Table 4. In Problem 52 they also report an exhaustive check of the finite-order inequality for orders at most twelve and window parameters at most four, at orders where all three classes exist.\nCaro、Škrekovski 与 Zarb 在表 4 中给出所有窗口参数下渐近系数的有序性，并在第 52 题中记载对有限阶不等式的穷举核验，范围是阶至多为十二、窗口参数至多为四，且三类图均存在。",
+    "revision": "f8db11665e976aa96760e3cac62195f52a341391",
+    "sha256": "9906b08cb812d6b16be8c458ff2cb14a564a13e391474e2544c8e85a63526c3f"
+  },
+  "source_digest": "9906b08cb812d6b16be8c458ff2cb14a564a13e391474e2544c8e85a63526c3f",
+  "sources": {
+    "README.md": {
+      "sha256": "9906b08cb812d6b16be8c458ff2cb14a564a13e391474e2544c8e85a63526c3f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A minor model assigns a nonempty connected branch set to each vertex of the\npattern and an edge between the branch sets for each edge of the pattern. -/\ndef degreeSpreadHasMinor {n m : ℕ} (G : SimpleGraph (Fin n))\n    (adj : Fin m → Fin m → Prop) : Prop :=\n  ∃ branch : Fin m → Set (Fin n),\n    (∀ i, (G.induce (branch i)).Connected) ∧\n    (∀ i j, i ≠ j → Disjoint (branch i) (branch j)) ∧\n    ∀ i j, adj i j → ∃ u ∈ branch i, ∃ v ∈ branch j, G.Adj u v\n\n/-- Wagner's characterization of finite planar graphs via the two forbidden minors. -/\ndef degreeSpreadIsPlanar {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  ¬ degreeSpreadHasMinor G (fun i j : Fin 5 => i ≠ j) ∧\n  ¬ degreeSpreadHasMinor G (fun i j : Fin 6 =>\n    (i.val < 3 ∧ 3 ≤ j.val) ∨ (j.val < 3 ∧ 3 ≤ i.val))\n\ndef degreeSpreadIsMaximalPlanar {n : ℕ} (G : SimpleGraph (Fin n)) : Prop :=\n  degreeSpreadIsPlanar G ∧\n    ∀ H : SimpleGraph (Fin n), G ≤ H → degreeSpreadIsPlanar H → H = G\n\nnoncomputable def degreeSpreadVertexDegree {n : ℕ} (G : SimpleGraph (Fin n))\n    (v : Fin n) : ℕ := by\n  classical\n  exact (Finset.univ.filter (G.Adj v)).card\n\n/-- The maximum number of vertices in a window of `k + 1` consecutive degrees.\nAll degrees are less than `n`, so starts above `n` contribute zero. -/\nnoncomputable def degreeSpread {n : ℕ} (G : SimpleGraph (Fin n)) (k : ℕ) : ℕ := by\n  classical\n  exact (Finset.range (n + 1)).sup (fun p =>\n    (Finset.univ.filter fun v : Fin n =>\n      p ≤ degreeSpreadVertexDegree G v ∧ degreeSpreadVertexDegree G v ≤ p + k).card)\n\ndef maximalPlanarSpreadValues (n δ k : ℕ) : Set ℕ :=\n  {s | ∃ G : SimpleGraph (Fin n),\n    degreeSpreadIsMaximalPlanar G ∧\n    IsLeast (Set.range (degreeSpreadVertexDegree G)) δ ∧\n    degreeSpread G k = s}\n\ndef wishpool_target_prop : Prop :=\n  ∀ n k : ℕ,\n    (maximalPlanarSpreadValues n 3 k).Nonempty →\n    (maximalPlanarSpreadValues n 4 k).Nonempty →\n    (maximalPlanarSpreadValues n 5 k).Nonempty →\n    ∃ m3 m4 m5 : ℕ,\n      IsLeast (maximalPlanarSpreadValues n 3 k) m3 ∧\n      IsLeast (maximalPlanarSpreadValues n 4 k) m4 ∧\n      IsLeast (maximalPlanarSpreadValues n 5 k) m5 ∧\n      m3 ≤ m4 ∧ m4 ≤ m5\n",
+    "state": "preparing",
+    "target_digest": "ea7e8a38dfd68318298b123e78c5c2615fed90294742999a8a49ebca2958b1cd"
+  },
+  "target_id": "proposition"
+}
