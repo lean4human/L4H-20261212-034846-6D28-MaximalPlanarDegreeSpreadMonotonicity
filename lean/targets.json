@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-034846-6D28-MaximalPlanarDegreeSpreadMonotonicity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Consider every $k\\in\\mathbb{N}$ and every $n\\in\\mathbb{N}$ for which all three classes of maximal planar graphs on $n$ vertices with minimum degree exactly $3$, $4$, or $5$ are nonempty. Does the following inequality hold?\n\n$$\\operatorname{MP}(n,3,k)\\leq \\operatorname{MP}(n,4,k)\\leq \\operatorname{MP}(n,5,k).$$",
+          "title": "Caro–Škrekovski–Zarb Problem 52 on whether the least degree spread is nondecreasing in the minimum degree of maximal planar graphs",
+          "value": "The question asks whether raising the exact minimum degree forces a greater or equal minimum concentration of vertex degrees in a window, at every common finite order."
+        },
+        "zh": {
+          "statement": "对任意 $k\\in\\mathbb{N}$，以及任意使最小度恰为 $3$、$4$、$5$ 的三类极大平面图都存在的阶 $n\\in\\mathbb{N}$，下列不等式是否成立？\n\n$$\\operatorname{MP}(n,3,k)\\leq \\operatorname{MP}(n,4,k)\\leq \\operatorname{MP}(n,5,k).$$",
+          "title": "极大平面图中度数散布最小值随最小度的单调性（Caro、Škrekovski 与 Zarb 第 52 题）",
+          "value": "这个问题比较同一有限阶的三类极大平面图，检验提高最小度是否会使度数窗口内可达到的最小集中程度单调不减。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yair Caro",
+          "Riste Škrekovski",
+          "Christina Zarb"
+        ],
+        "locator": "Section Five, Problem 52. 第五节，第 52 题。",
+        "path": "README.md",
+        "prior_credit": "Caro, Škrekovski and Zarb establish the ordering of the asymptotic coefficients for every window parameter in Table 4. In Problem 52 they also report an exhaustive check of the finite-order inequality for orders at most twelve and window parameters at most four, at orders where all three classes exist.\nCaro、Škrekovski 与 Zarb 在表 4 中给出所有窗口参数下渐近系数的有序性，并在第 52 题中记载对有限阶不等式的穷举核验，范围是阶至多为十二、窗口参数至多为四，且三类图均存在。",
+        "revision": "f8db11665e976aa96760e3cac62195f52a341391",
+        "sha256": "9906b08cb812d6b16be8c458ff2cb14a564a13e391474e2544c8e85a63526c3f"
+      },
+      "state": "preparing",
+      "target_digest": "ea7e8a38dfd68318298b123e78c5c2615fed90294742999a8a49ebca2958b1cd"
+    }
+  }
 }
